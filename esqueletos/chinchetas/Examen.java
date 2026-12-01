@@ -46,6 +46,11 @@ public class Examen {
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
         };
+        int[] posicion = {0 , 0};
+        boolean[][] chinchetas = new boolean[mundo.length][];
+        for (int fila = 0; fila < mundo.length; fila++) {
+            chinchetas[fila] = new boolean[mundo[fila].length];
+        }
 
         String[] mosaicos = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = " };
 
@@ -65,6 +70,8 @@ public class Examen {
                         columna < Math.min(columnaInicio + anchoVista, mundo[fila].length); columna++) {
                     if (fila == filaCursor && columna == columnaCursor) {
                         System.out.print("<0>");
+                    } else if (chinchetas[fila][columna]) {
+                        System.out.print("(P)");
                     } else {
                         System.out.print(mosaicos[mundo[fila][columna]]);
                     }
@@ -72,7 +79,7 @@ public class Examen {
                 System.out.println();
             }
 
-            System.out.print("Mover con W/A/S/D (Q para salir): ");
+            System.out.print("WASD mover | P Chincheta | Q para salir ");
             String tecla = entrada.nextLine();
             if (tecla.equalsIgnoreCase("q")) {
                 break;
@@ -100,6 +107,7 @@ public class Examen {
                             columnaCursor++;
                         }
                     }
+                    case 'p' -> chinchetas[filaCursor][columnaCursor] = true;
                     default -> {
                     }
                 }
