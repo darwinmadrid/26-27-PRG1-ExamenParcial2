@@ -1,4 +1,6 @@
 
+import java.util.Scanner;
+
 public class Examen {
     public static void main(String[] args) {
 
@@ -48,33 +50,67 @@ public class Examen {
         String[] mosaicos = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = " };
 
         int filaCursor = 20;
-        int columnaCursor = 40;
+        int columnaCursor = 20;
 
         int altoVista = 11;
         int anchoVista = 11;
 
-        int filaInicio = Math.max(0, Math.min(filaCursor - altoVista / 2, mundo.length - altoVista));
-        int columnaInicio = Math.max(0, Math.min(columnaCursor - anchoVista / 2, mundo[0].length - anchoVista));
+        Scanner entrada = new Scanner(System.in);
+        while (true) {
+            int filaInicio = Math.max(0, Math.min(filaCursor - altoVista / 2, mundo.length - altoVista));
+            int columnaInicio = Math.max(0, Math.min(columnaCursor - anchoVista / 2, mundo[0].length - anchoVista));
 
+            for (int fila = filaInicio; fila < Math.min(filaInicio + altoVista, mundo.length); fila++) {
+                for (int columna = columnaInicio;
+                        columna < Math.min(columnaInicio + anchoVista, mundo[fila].length); columna++) {
+                    if (fila == filaCursor && columna == columnaCursor) {
+                        System.out.print("<0>");
+                    } else {
+                        System.out.print(mosaicos[mundo[fila][columna]]);
+                    }
+                }
+                System.out.println();
+            }
 
+            System.out.print("Mover con W/A/S/D (Q para salir): ");
+            String tecla = entrada.nextLine();
+            if (tecla.equalsIgnoreCase("q")) {
+                break;
+            }
 
-
-        
-        for (int fila = filaInicio; fila < Math.min(filaInicio + altoVista, mundo.length); fila++) {
-            for (int columna = columnaInicio; columna < Math.min(columnaInicio + anchoVista, mundo[fila].length); columna++) {
-                if (fila == filaCursor && columna == columnaCursor) {
-                    System.out.print("<0>");
-                } else {
-                    System.out.print(mosaicos[mundo[fila][columna]]);
+            if (!tecla.isEmpty()) {
+                switch (Character.toLowerCase(tecla.charAt(0))) {
+                    case 'w' -> {
+                        if (filaCursor > 0) {
+                            filaCursor--;
+                        }
+                    }
+                    case 'a' -> {
+                        if (columnaCursor > 0) {
+                            columnaCursor--;
+                        }
+                    }
+                    case 's' -> {
+                        if (filaCursor < mundo.length - 1) {
+                            filaCursor++;
+                        }
+                    }
+                    case 'd' -> {
+                        if (columnaCursor < mundo[filaCursor].length - 1) {
+                            columnaCursor++;
+                        }
+                    }
+                    default -> {
+                    }
                 }
             }
-            System.out.println();
         }
     }
     
-       // static void limpiarPantalla() {
-        //System.out.print("\033[H\033[2J");
-        //System.out.flush();
+          //  static void limpiarPantalla() {
+            //System.out.print("\033[H\033[2J");
+            //System.out.flush();
 
         
     }
+            
