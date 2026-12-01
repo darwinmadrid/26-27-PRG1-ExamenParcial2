@@ -1,4 +1,3 @@
-import java.util.Scanner;
 
 public class Examen {
     public static void main(String[] args) {
@@ -54,10 +53,28 @@ public class Examen {
         int altoVista = 11;
         int anchoVista = 11;
 
-    }
+        int filaInicio = Math.max(0, Math.min(filaCursor - altoVista / 2, mundo.length - altoVista));
+        int columnaInicio = Math.max(0, Math.min(columnaCursor - anchoVista / 2, mundo[0].length - anchoVista));
 
-    static void limpiarPantalla() {
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
+
+
+
+        
+        for (int fila = filaInicio; fila < Math.min(filaInicio + altoVista, mundo.length); fila++) {
+            for (int columna = columnaInicio; columna < Math.min(columnaInicio + anchoVista, mundo[fila].length); columna++) {
+                if (fila == filaCursor && columna == columnaCursor) {
+                    System.out.print("<0>");
+                } else {
+                    System.out.print(mosaicos[mundo[fila][columna]]);
+                }
+            }
+            System.out.println();
+        }
     }
-}
+    
+       // static void limpiarPantalla() {
+        //System.out.print("\033[H\033[2J");
+        //System.out.flush();
+
+        
+    }
